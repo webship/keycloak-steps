@@ -530,6 +530,10 @@ it touches was opened as the account the step works as, its roles, labels and me
 it gives while it loads or saves found (the page load of a form, the request a console sends for its page,
 the spinner, the alert). The failures of the first runs went back to the browser before the step changed.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
