@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/keycloak-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/keycloak-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/keycloak-steps) · [GitHub](https://github.com/webship/keycloak-steps) · [Issues](https://github.com/webship/keycloak-steps/issues) · [Releases](https://github.com/webship/keycloak-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/keycloak-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing the sign-in of any app that uses Keycloak, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on
 Playwright and Cucumber-js.
@@ -268,8 +272,12 @@ roles), and the server's REST APIs as such (webship-js's own API steps cover the
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/keycloak-steps
+npm install --save-dev webship-js @webship-js/keycloak-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-keycloak`](https://webship.co/docs/webship-workspace/1.0.x/plugins/keycloak) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-keycloak#install).
 
 ## How the steps find things and wait
 
@@ -309,6 +317,19 @@ npm install --save-dev @webship-js/keycloak-steps
 - **Failures say what was found.** `The browser is signed in as user, not as editor ("editor").`,
   `The page does not show "Your code has expired.". It shows "Invalid authenticator code.".`, with a hint
   on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Keycloak (the build makes them with its own tools).
+
+| User | Role in Keycloak | What they can do |
+| --- | --- | --- |
+| `administrator` | realm-management realm-admin | Administers the realm |
+| `editor` | realm role editor (app role) | A user an app grants editor rights |
+| `user` | (default roles) | Signs in, account console |
+| `otpuser` | (default roles) + OTP credential | Two-step sign-in |
+
+Roles as Keycloak documents them: https://www.keycloak.org/docs/latest/server_admin/#assigning-permissions-and-access-using-roles-and-groups
 
 ## Accounts
 
